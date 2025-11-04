@@ -1,0 +1,126 @@
+/* styles.css — minimal, tested, responsive */
+
+/* Fonts */
+:root{
+  --font: 'Poppins', sans-serif;
+
+  /* dark theme colors */
+  --bg: #0A0F16;
+  --card: rgba(13,18,24,0.88);
+  --primary: #00E5B1;  /* teal */
+  --accent: #FFB454;   /* amber */
+  --text-light: #F5F7FA;
+
+  /* light theme colors */
+  --bg-light: #F6F9FF;
+  --card-light: #FFFFFF;
+  --primary-light: #0B6FF2;
+  --secondary-light: #00B894;
+  --text-dark: #0B1B2B;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text-light);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition: background .28s ease, color .28s ease;
+}
+
+/* decorative glows (radial) */
+body::before, body::after{
+  content:"";
+  position:fixed;
+  width:520px; height:520px;
+  filter:blur(80px);
+  z-index:-2; pointer-events:none;
+}
+body::before{ top:-160px; left:-120px; background: radial-gradient(circle, rgba(0,229,177,0.14), transparent 40%)}
+body::after{ bottom:-160px; right:-120px; background: radial-gradient(circle, rgba(11,111,242,0.12), transparent 40%)}
+
+/* light theme */
+body.light { background:var(--bg-light); color:var(--text-dark) }
+body.light::before{ background: radial-gradient(circle, rgba(0,184,148,0.10), transparent 40%) }
+body.light::after{ background: radial-gradient(circle, rgba(11,111,242,0.08), transparent 40%) }
+
+/* container utility */
+.container{ width:100%; max-width:1000px; margin:0 auto; padding:0 18px }
+
+/* NAV */
+.nav-wrapper{ position:sticky; top:0; z-index:30; background:transparent; padding:10px 0 }
+.nav-inner{ display:flex; align-items:center; gap:16px; justify-content:space-between }
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-dot{ width:12px; height:12px; border-radius:4px; background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:0 8px 22px rgba(0,229,177,0.14) }
+.brand-title{ font-weight:600 }
+
+/* nav links */
+.nav-links{ display:flex; gap:14px; align-items:center }
+.nav-link{ color:rgba(255,255,255,0.9); text-decoration:none; font-weight:500 }
+body.light .nav-link{ color:var(--text-dark) }
+
+/* theme toggle */
+.theme-toggle{ background:transparent; border:1px solid rgba(255,255,255,0.06); padding:6px 10px; border-radius:8px; color:var(--text-light) }
+body.light .theme-toggle{ border-color: rgba(11,111,242,0.08); color:var(--text-dark) }
+
+/* HERO */
+.hero{ min-height:50vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:80px 0 }
+.hero-title{ font-size:44px; margin:0; font-weight:700 }
+.hero-sub{ margin:10px 0 22px; color:rgba(255,255,255,0.85) }
+
+/* buttons */
+.btn-primary{ display:inline-block; background:linear-gradient(90deg,var(--primary),var(--accent)); color:#000; padding:12px 26px; border-radius:12px; font-weight:700; text-decoration:none; box-shadow:0 12px 28px rgba(0,229,177,0.10) }
+body.light .btn-primary{ background: linear-gradient(90deg,var(--primary-light),var(--secondary-light)); color:#fff }
+
+.btn-outline{ display:inline-block; padding:8px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); color:inherit; text-decoration:none }
+body.light .btn-outline{ border-color: rgba(11,111,242,0.06) }
+
+/* cards */
+.card{ border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.45) }
+.card-profile{ background:var(--card); padding:28px; text-align:center; color:var(--text-light) }
+body.light .card-profile{ background:var(--card-light); color:var(--text-dark); box-shadow:0 8px 28px rgba(11,111,242,0.04) }
+.card-about{ background:var(--card); padding:22px; color:var(--text-light) }
+body.light .card-about{ background:var(--card-light); color:var(--text-dark) }
+
+/* avatar */
+.avatar-wrap{ width:132px; height:132px; margin:-66px auto 6px; padding:6px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(180deg, rgba(0,229,177,0.12), rgba(255,180,84,0.10)) }
+body.light .avatar-wrap{ background:linear-gradient(180deg, rgba(11,111,242,0.06), rgba(0,184,148,0.04)) }
+.avatar{ width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,0.04) }
+
+/* profile text */
+.name{ margin:8px 0 4px; font-size:20px; color:var(--primary); font-weight:700 }
+body.light .name{ color:var(--primary-light) }
+.role{ margin:0 0 8px; color:rgba(255,255,255,0.8) }
+body.light .role{ color:rgba(11,27,43,0.7) }
+.bio{ color:rgba(255,255,255,0.75); margin:0 0 16px }
+
+/* contact card */
+.contact-card{ background: rgba(255,255,255,0.03); padding:12px; border-radius:8px; margin:10px auto; max-width:560px; text-align:left }
+body.light .contact-card{ background: rgba(11,111,242,0.03); color:var(--text-dark) }
+
+/* social row */
+.social-row{ display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap }
+.social-btn{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; border-radius:8px; padding:8px 10px; border:1px solid rgba(255,255,255,0.06); color:var(--primary) }
+.social-btn i{ font-size:16px }
+body.light .social-btn{ border-color: rgba(11,111,242,0.06); color:var(--primary-light) }
+
+/* about chips */
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px }
+.chip{ padding:8px 10px; border-radius:10px; background: rgba(255,255,255,0.04); color:var(--text-light); font-weight:600 }
+body.light .chip{ background: rgba(11,111,242,0.03); color:var(--text-dark) }
+
+/* footer */
+.footer{ padding:18px 0; text-align:center; color:rgba(255,255,255,0.7) }
+body.light .footer{ color:rgba(11,27,43,0.7) }
+
+/* responsive */
+@media (max-width:740px){
+  .nav-links{ display:none } /* hide desktop links on small screens for simplicity */
+  .hero-title{ font-size:32px }
+  .avatar-wrap{ width:110px; height:110px; margin-top:-55px }
+  .avatar{ width:96px; height:96px }
+}
